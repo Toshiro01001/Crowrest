@@ -7,7 +7,7 @@
    ========================================================= */
 (() => {
 'use strict';
-const VERSAO = '19970521f';
+const VERSAO = '19970521h';
 const RAIZ = (typeof CRW_RAIZ === 'string' ? CRW_RAIZ : 'crowsrest').replace(/^\/+|\/+$/g, '');
 const TV = new URLSearchParams(location.search).has('tv');
 
@@ -825,7 +825,8 @@ async function iniciarInterno() {
   $('#btnCasoHdr').addEventListener('click', () => { document.body.classList.toggle('casohdr-aberto'); });
   // boot com discagem real: enquanto o modem toca, o site conecta de verdade
   const log = $('#bootLog');
-  const linha = (t, c) => { log.insertAdjacentHTML('beforeend', `<span class="${c || ''}">${esc(t)}</span>\n`); };
+  // em tela baixa (celular) o texto passa da altura: rola até a última linha, como um terminal
+  const linha = (t, c) => { log.insertAdjacentHTML('beforeend', `<span class="${c || ''}">${esc(t)}</span>\n`); $('#boot').scrollTop = $('#boot').scrollHeight; };
   const pular = ss.get('bootFeito', false) || TV;
   let conexao = null;
   for (const l of BOOT()) {
@@ -872,6 +873,7 @@ function bootErro(e) {
   if (!log || !b || b.classList.contains('hidden')) return;
   const msg = String((e && (e.message || e.reason && e.reason.message || e.reason)) || e || 'desconhecido').slice(0, 220);
   log.insertAdjacentHTML('beforeend', `<span class="err">ERRO NA INICIALIZAÇÃO: ${esc(msg)}</span>\n<span class="warn">Toque na tela para ir à tela de acesso. Se repetir, mande uma foto desta tela.</span>\n`);
+  b.scrollTop = b.scrollHeight;
   const ir = () => { b.removeEventListener('click', ir); document.removeEventListener('keydown', ir); b.classList.add('hidden'); try { definirPerfil(''); mostrarLogin(); } catch (er) { console.error(er); } };
   b.addEventListener('click', ir); document.addEventListener('keydown', ir);
 }

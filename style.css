@@ -46,7 +46,7 @@ body{
 /* ============================================================
    BOOT SCREEN
    ============================================================ */
-.boot{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:flex-start;justify-content:flex-start}
+.boot{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:flex-start;justify-content:flex-start;overflow-y:auto}
 .boot-inner{padding:26px 30px;width:100%}
 .boot-log{font-family:var(--mono);font-size:19px;line-height:1.35;color:#c8c8c8;white-space:pre-wrap}
 .boot-log .ok{color:#38d04a}
