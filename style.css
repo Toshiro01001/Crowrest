@@ -540,6 +540,13 @@ body.tv .main{border:0}
   .abas95{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .aba95{flex:none;min-height:36px}
 }
+/* login no celular: rótulo acima do campo e selo menor, para o perfil caber inteiro */
+@media (max-width:480px){
+  .login-body{gap:12px;padding:14px}
+  .login-seal{width:64px;height:64px}
+  .lf-row{flex-wrap:wrap;gap:3px 8px}
+  .lf-row label{width:100%}
+}
 @media (max-width:400px){
   .app-titlebar .tb-title{max-width:70vw}
   .menu-clock [data-data]{display:none}
